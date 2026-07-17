@@ -1,74 +1,176 @@
-# Currency Exchange Rate Tracker CLI
+# Exchange Rate Logger
 
-A lightweight Python command-line application that retrieves real-time exchange rates from an online API, extracts selected currencies, and stores historical exchange rate records in a CSV file for future reference and analysis.
+> Retrieve live currency exchange rates from an online API and automatically build a historical CSV dataset.
+
+## Overview
+
+**Exchange Rate Logger** is a Python command-line application that retrieves the latest exchange rates for a user-selected base currency, extracts selected target currencies, and stores each request as a historical record in a CSV file.
+
+Instead of simply displaying exchange rates, the application creates a growing dataset that can later be used for trend analysis, visualization, or further processing.
+
+---
+
+## Why This Project?
+
+Many public exchange-rate APIs return data in JSON format, requiring additional processing before it becomes useful.
+
+This project demonstrates the complete workflow of:
+
+- Retrieving live data from a REST API
+- Parsing JSON responses
+- Transforming the data
+- Converting timestamps into readable dates
+- Persisting historical records in CSV format
+
+---
+
+## Workflow
+
+```text
+User Selects Base Currency
+            │
+            ▼
+Request Latest Exchange Rates
+            │
+            ▼
+Receive JSON Response
+            │
+            ▼
+Extract Required Currencies
+            │
+            ▼
+Convert Timestamp
+            │
+            ▼
+Append Record to CSV
+            │
+            ▼
+Display Exchange Rates
+```
+
+---
 
 ## Features
 
-* Fetches live exchange rates from a public currency exchange API
-* Supports custom base currency input
-* Extracts selected currencies:
+- Retrieve live exchange rates from an online API
+- Support any valid base currency
+- Extract selected currencies:
+  - EUR
+  - GBP
+  - JPY
+  - NPR
+- Convert Unix timestamps into readable dates
+- Automatically create a CSV file on first execution
+- Append new records without overwriting previous data
+- Maintain a historical exchange-rate log
+- Simple command-line interface
 
-  * EUR
-  * GBP
-  * JPY
-  * NPR
-* Converts Unix timestamps into human-readable dates
-* Automatically creates a CSV file on first execution
-* Appends new exchange rate records without overwriting previous data
-* Displays fetched exchange rates in the terminal
+---
+
+## Technologies Used
+
+- Python 3
+- Requests
+- CSV (Standard Library)
+- Datetime (Standard Library)
+
+---
 
 ## Project Structure
 
-```
-exchange_rate_tracker/
+```text
+exchange-rate-logger/
 │
 ├── main.py
-├── exchange.csv          # Generated automatically
 ├── requirements.txt
-└── README.md
+├── README.md
+└── exchange.csv      # Generated automatically
 ```
+
+---
+
+## Architecture
+
+```text
+User
+ │
+ ▼
+CLI
+ │
+ ▼
+API Request
+ │
+ ▼
+JSON Response
+ │
+ ▼
+Data Extraction
+ │
+ ▼
+Timestamp Conversion
+ │
+ ▼
+CSV Storage
+ │
+ ▼
+Console Output
+```
+
+---
 
 ## Installation
 
-Clone the repository:
+Clone the repository.
 
 ```bash
-git clone https://github.com/<your-username>/exchange-rate-tracker.git
-cd exchange-rate-tracker
+git clone https://github.com/<your-username>/exchange-rate-logger.git
 ```
 
-Install the required packages:
+Move into the project directory.
+
+```bash
+cd exchange-rate-logger
+```
+
+Install the required packages.
 
 ```bash
 pip install -r requirements.txt
 ```
 
+---
+
 ## Usage
 
-Run the application:
+Run the application.
 
 ```bash
 python main.py
 ```
 
+When prompted, enter the base currency.
+
 Example:
 
-```
+```text
 Enter the base currency:
+
 USD
 ```
 
-The program will:
+The application will:
 
-1. Request the latest exchange rates.
+1. Retrieve the latest exchange rates.
 2. Extract the configured currencies.
 3. Convert the API timestamp into a readable date.
-4. Save the result to `exchange.csv`.
-5. Display the collected data in the terminal.
+4. Save the record to `exchange.csv`.
+5. Display the collected data.
+
+---
 
 ## Example Output
 
-```
+```text
 {
     'date': '2026-07-15',
     'base': 'USD',
@@ -81,48 +183,47 @@ The program will:
 
 Generated CSV:
 
-| date       | base |  EUR |  GBP |    JPY |    NPR |
-| ---------- | ---- | ---: | ---: | -----: | -----: |
-| 2026-07-15 | USD  | 0.85 | 0.73 | 161.42 | 139.84 |
-| 2026-07-16 | USD  | 0.84 | 0.72 | 162.10 | 140.12 |
+```text
+date        base    EUR    GBP     JPY      NPR
+2026-07-15  USD     0.85   0.73   161.42   139.84
+2026-07-16  USD     0.84   0.72   162.10   140.12
+```
 
-## Technologies Used
+---
 
-* Python 3
-* Requests
-* CSV (Standard Library)
-* Datetime (Standard Library)
+## Design Decisions
+
+- Exchange rates are retrieved from a live REST API.
+- Only selected currencies are extracted to keep the output concise.
+- Each execution appends a new record instead of replacing previous data.
+- Timestamps are converted into human-readable dates before storage.
+- CSV is used as a lightweight storage format that can be imported into spreadsheet software or data analysis tools.
+
+---
 
 ## Current Limitations
 
-This project is intended as a beginner automation project and currently has a few limitations:
+- Supports a fixed list of target currencies
+- Basic API validation only
+- No retry mechanism for failed requests
+- Stores data locally in CSV format
+- No graphical visualization of historical data
 
-* Basic API validation only
-* Limited currency selection
-* No retry mechanism for failed requests
-* No configuration file for selecting currencies
-* Stores data locally in CSV format only
+---
 
 ## Future Improvements
 
-* Support user-defined target currencies
-* Improve API error handling
-* Add retry logic for network failures
-* Export data to Excel
-* Visualize historical exchange rate trends
-* Add configurable output directory
-* Support multiple API providers
+- User-defined target currencies
+- Improved API error handling
+- Retry logic for network failures
+- Export to Excel
+- Historical trend visualization
+- Configurable output directory
+- Multiple API providers
+- Command-line arguments (`argparse`)
+- Unit tests
 
-## Skills Demonstrated
-
-* REST API integration
-* JSON parsing
-* Data extraction and transformation
-* CSV file generation and appending
-* Date and timestamp conversion
-* Modular Python programming
-* Basic input validation
-* File handling
+---
 
 ## License
 
